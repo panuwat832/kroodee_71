@@ -78,6 +78,21 @@
         if (fb) fb.style.display = "flex";
       }
     }, isLine ? 4500 : 10000);
+
+    window.addEventListener("message", (e) => {
+      try {
+        const host = new URL(e.origin).hostname;
+        if (!/(\.|^)(googleusercontent\.com|google\.com)$/.test(host)) return;
+        if (e.data && e.data.type === "CERT_APP_TITLE" && typeof e.data.title === "string") {
+          const t = e.data.title.trim();
+          if (t && t.length <= 200) {
+            document.title = t;
+            const fr = document.getElementById("appFrame");
+            if (fr) fr.title = t;
+          }
+        }
+      } catch (err) {}
+    });
   </script>
 </body>
 </html>
